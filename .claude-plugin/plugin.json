@@ -1,0 +1,8 @@
+{
+  "name": "usage-line",
+  "version": "0.3.0",
+  "description": "ccstatusline-style three-line status band above the prompt for the Claude desktop app: model, context, session clock, cwd, git and usage limits",
+  "author": { "name": "lanni913" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
