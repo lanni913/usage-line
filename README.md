@@ -14,6 +14,8 @@ Model: Opus 5.5 | Ctx: 123.4k | Session: 1hr 5m | cwd: ~\github
 
 Labels, number formats and symbols follow ccstatusline's own widgets. Colors are ccstatusline's widget colors, brightened for a dark theme. It refreshes every 10 seconds and at the end of each turn.
 
+The band draws only in the desktop app (render surface `desktop`). Terminal `claude` sessions, VS Code and mobile get nothing from it, so a terminal that runs ccstatusline as its `statusLine` does not show the line twice.
+
 ## Install
 
 In the Claude desktop app: click **+** next to the prompt box, then **Plugins** → **Add marketplace** with `lanni913/usage-line`, then **Add plugin**.

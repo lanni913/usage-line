@@ -105,7 +105,19 @@ const git = async ($: EngineInterface, cwd: string): Promise<Git | null> => {
   }
 }
 
+/**
+ * The band is for the desktop app's Code tab only: terminal `claude` sessions
+ * already run ccstatusline via settings.json `statusLine`, so drawing there too
+ * would show the same line twice.
+ */
+export const BAND_SURFACE = 'desktop'
+
+const onDesktop = async ($: EngineInterface): Promise<boolean> =>
+  (await $.session.surfaces()).includes(BAND_SURFACE)
+
 const refresh = async ($: EngineInterface): Promise<void> => {
+  // No desktop attached (terminal CLI, -p, SDK): skip the git/usage polling.
+  if (!(await onDesktop($))) return
   const [u, model, cwd, now] = await Promise.all([
     $.session.usage(),
     $.session.model(),
@@ -142,6 +154,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== BAND_SURFACE) return next(e)
     const s = await read($, snapshot)
     if (e.props.hasSurvey || s === null) return next(e)
 
